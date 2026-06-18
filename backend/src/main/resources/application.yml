@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: yot-backend
+  profiles:
+    # Default to the in-memory H2 profile so the API runs out-of-the-box.
+    # Switch to PostgreSQL with: --spring.profiles.active=postgres
+    active: dev
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: ${YOT_PORT:8090}
+  servlet:
+    context-path: /api
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+yot:
+  jwt:
+    # Override in production via YOT_JWT_SECRET (Base64, >= 256 bits).
+    secret: ${YOT_JWT_SECRET:0VxYf3oQb8m2pK7sJ1nR5tWzA9dC4hE6lU0gI3vN8qS2xB5yM7uH1jD6kF4aT0c}
+    # Access token lifetime in milliseconds (default 24h).
+    expiration-ms: ${YOT_JWT_EXPIRATION_MS:86400000}
+  otp:
+    # Demo only: returns the OTP in the API response instead of sending SMS.
+    dev-mode: true
+    ttl-seconds: 300
+  club-pass:
+    ttl-minutes: 240
+  min-age: 18
+
+logging:
+  level:
+    com.theyot: INFO

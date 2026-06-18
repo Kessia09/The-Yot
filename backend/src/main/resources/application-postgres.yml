@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: ${YOT_DB_URL:jdbc:postgresql://localhost:5432/yot}
+    username: ${YOT_DB_USERNAME:yot}
+    password: ${YOT_DB_PASSWORD:yot}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      # Use validate/none in production; manage schema via migrations (Flyway/Liquibase).
+      ddl-auto: ${YOT_DDL_AUTO:update}
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+yot:
+  seed: ${YOT_SEED:false}
